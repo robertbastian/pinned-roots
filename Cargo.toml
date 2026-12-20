@@ -1,0 +1,19 @@
+[package]
+name = "pinned-roots"
+version = "0.1.0"
+edition = "2024"
+description = "Proc macros returning a server's trusted TLS root CA certificates as PEM or DER"
+license = "MIT"
+repository = "https://github.com/robertbastian/pinned-roots"
+readme = "README.md"
+keywords = ["tls", "certificates", "root-ca", "pinning", "embedded"]
+categories = ["cryptography", "network-programming", "embedded", "no-std"]
+
+[lib]
+proc-macro = true
+
+[dependencies]
+base64 = "0.22"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-native-certs = "0.8"
+rustls-webpki = "0.103"
